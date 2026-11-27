@@ -1,0 +1,163 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | AstroNova</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            color: white;
+            background:
+                radial-gradient(circle at top, #30205c, transparent 50%),
+                linear-gradient(135deg, #080b20, #10152f);
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 420px;
+            padding: 38px 30px;
+            border: 1px solid rgba(160, 130, 255, 0.35);
+            border-radius: 22px;
+            background: rgba(17, 20, 48, 0.92);
+            box-shadow: 0 0 45px rgba(117, 76, 255, 0.18);
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 34px;
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            text-align: center;
+            letter-spacing: 3px;
+            color: #b9a2ff;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #aeb5d4;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            margin: 16px 0 8px;
+            color: #d8d4f5;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            border: 1px solid #45416d;
+            border-radius: 10px;
+            outline: none;
+            color: white;
+            background: #11152f;
+        }
+
+        input:focus {
+            border-color: #a78bfa;
+            box-shadow: 0 0 10px rgba(167, 139, 250, 0.2);
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 14px;
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+            background: linear-gradient(90deg, #7654e8, #3688d8);
+        }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 24px;
+            color: #858eaf;
+            font-size: 12px;
+        }
+
+        .error {
+            padding: 10px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            background: rgba(220, 60, 80, 0.15);
+            color: #ff9ca9;
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="login-card">
+        <div class="logo">🪐</div>
+
+        <h1>ASTRONOVA</h1>
+
+        <p class="subtitle">
+            Jelajahi Tata Surya Bersama Kami
+        </p>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="error">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('login') }}">
+            <label for="username">Username</label>
+            <input
+                type="text"
+                id="username"
+                name="username"
+                placeholder="Masukkan username"
+                required
+                autocomplete="username"
+            >
+
+            <label for="password">Password</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                placeholder="Masukkan password"
+                required
+                autocomplete="current-password"
+            >
+
+            <button type="submit">MASUK KE ASTRONOVA</button>
+        </form>
+
+        <p class="footer">
+            PRIVATE ACCESS · ASTRONOVA
+        </p>
+    </main>
+</body>
+</html>
